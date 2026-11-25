@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sumzle · 猜等式数学游戏</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --bg: #10142b;
+    --panel: #1b2140;
+    --panel-2: #242c52;
+    --line: #38406a;
+    --text: #eef1fb;
+    --dim: #9aa3c7;
+    --accent: #66d3f2;
+    --green: #21b573;
+    --yellow: #e0b32c;
+    --grey: #414a72;
+    --red: #e8617a;
+  }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: radial-gradient(1100px 600px at 50% -120px, #1f2c56 0%, var(--bg) 60%);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    user-select: none;
+    overflow-x: hidden;
+    padding-bottom: 28px;
+  }
+  h1 {
+    margin-top: 20px;
+    font-size: 34px;
+    letter-spacing: 3px;
+    background: linear-gradient(90deg, #66d3f2, #a5f3c4, #ffe08a);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .subtitle { font-size: 13px; color: var(--dim); margin-top: 4px; }
+
+  /* ---------- 通用屏幕 ---------- */
+  .screen { display: none; width: 100%; max-width: 640px; padding: 0 14px; }
+  .screen.active { display: block; animation: fade .25s ease; }
+  @keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; } }
+
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 16px;
+    margin-top: 16px;
+  }
+  .card h2 { font-size: 14px; letter-spacing: 1px; color: var(--accent); margin-bottom: 10px; }
+
+  /* ---------- 难度选择 ---------- */
+  .diff-list { display: grid; gap: 10px; }
+  .diff {
+    display: flex; align-items: center; gap: 12px;
+    background: var(--panel-2);
+    border: 2px solid transparent;
+    border-radius: 12px;
+    padding: 12px 14px;
+    cursor: pointer;
+    transition: .15s;
+    text-align: left;
+    color: var(--text);
+    font: inherit;
+  }
+  .diff:hover { border-color: var(--line); transform: translateY(-1px); }
+  .diff.sel { border-color: var(--accent); background: #233a56; box-shadow: 0 0 0 1px rgba(102,211,242,.35) inset; }
+  .diff .tag {
+    flex: 0 0 auto; width: 54px; text-align: center;
+    font-weight: 700; font-size: 15px;
+  }
+  .diff.easy .tag { color: #7ee2a8; }
+  .diff.medium .tag { color: #ffd479; }
+  .diff.hard .tag { color: #ff9f8f; }
+  .diff .desc { font-size: 12px; color: var(--dim); line-height: 1.5; }
+  .diff .desc b { color: var(--text); font-weight: 600; }
+
+  .seg { display: flex; gap: 8px; flex-wrap: wrap; }
+  .seg button {
+    flex: 1 1 0; min-width: 46px; padding: 10px 0;
+    background: var(--panel-2); color: var(--text);
+    border: 2px solid transparent; border-radius: 10px;
+    font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; transition: .15s;
+  }
+  .seg button:hover { border-color: var(--line); }
+  .seg button.sel { border-color: var(--accent); background: #233a56; }
+
+  .legend { display: grid; gap: 8px; margin-top: 4px; }
+  .legend-row { display: flex; align-items: center; gap: 10px; font-size: 12.5px; color: var(--dim); }
+  .chip {
+    width: 30px; height: 30px; flex: 0 0 auto; border-radius: 7px;
+    display: grid; place-items: center; font-weight: 800; font-size: 15px; color: #fff;
+  }
+  .chip.g { background: var(--green); }
+  .chip.y { background: var(--yellow); color: #241d00; }
+  .chip.x { background: var(--grey); }
+
+  .btn {
+    width: 100%; margin-top: 14px; padding: 14px;
+    border: 0; border-radius: 12px; cursor: pointer;
+    font: inherit; font-size: 17px; font-weight: 800; letter-spacing: 2px;
+    color: #06202b;
+    background: linear-gradient(90deg, #66d3f2, #7ee2a8);
+    transition: .15s;
+  }
+  .btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
+  .btn.ghost {
+    background: transparent; color: var(--dim);
+    border: 1px solid var(--line); font-weight: 600; letter-spacing: 0;
+  }
+  .btn.ghost:hover { color: var(--text); border-color: var(--accent); }
+
+  /* ---------- 对局 HUD ---------- */
+  .hud {
+    display: flex; align-items: center; gap: 8px;
+    width: 100%; max-width: 640px; padding: 10px 14px 0;
+  }
+  .badge {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 20px;
+    padding: 5px 12px; font-size: 12px; color: var(--dim);
+  }
+  .badge b { color: var(--text); font-size: 13px; }
+  .hud .spacer { flex: 1; }
+  .hud button {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 20px;
+    padding: 5px 12px; font: inherit; font-size: 12px; color: var(--dim); cursor: pointer;
+  }
+  .hud button:hover { color: var(--text); border-color: var(--accent); }
+
+  /* ---------- 棋盘 ---------- */
+  #board-wrap { max-width: 100%; overflow-x: auto; overflow-y: hidden; padding: 2px 0; }
+  #board {
+    --tile: 52px; --gap: 6px;
+    display: grid; gap: var(--gap); margin: 14px auto 0; width: max-content;
+    justify-content: center;
+  }
+  .row { display: grid; grid-template-columns: repeat(var(--cols), var(--tile)); gap: var(--gap); }
+  .tile {
+    width: var(--tile); height: var(--tile);
+    border: 2px solid var(--line); border-radius: 9px;
+    display: grid; place-items: center;
+    font-size: calc(var(--tile) * .5); font-weight: 800;
+    color: var(--dim); background: #171d3a;
+    transition: border-color .12s;
+  }
+  .tile.filled { color: var(--text); border-color: var(--accent); }
+  .tile.correct { background: var(--green); border-color: var(--green); color: #fff; }
+  .tile.present { background: var(--yellow); border-color: var(--yellow); color: #241d00; }
+  .tile.absent { background: var(--grey); border-color: var(--grey); color: #cfd6ee; }
+  .tile.flip { animation: flip .2s ease-in; }
+  .tile.bump { animation: bump .5s ease; }
+  @keyframes flip { 0% { transform: scaleY(1); } 50% { transform: scaleY(.08); } 100% { transform: scaleY(1); } }
+  @keyframes bump { 0%,100% { transform: translateY(0); } 30% { transform: translateY(-14%); } 60% { transform: translateY(4%); } }
+  @keyframes shake { 0%,100% { transform: translateX(0); } 20% { transform: translateX(-8px); } 40% { transform: translateX(8px); } 60% { transform: translateX(-5px); } 80% { transform: translateX(5px); } }
+  #board.shake { animation: shake .3s; }
+
+  /* ---------- 键盘 ---------- */
+  #keyboard { margin: 16px auto 0; display: grid; gap: 7px; justify-content: center; }
+  .krow { display: flex; gap: 6px; justify-content: center; }
+  .key {
+    flex: 1 1 0; min-width: 26px; height: 54px;
+    border: 0; border-radius: 9px; cursor: pointer;
+    background: var(--panel-2); color: var(--text);
+    font: inherit; font-size: 21px; font-weight: 800;
+    transition: .12s;
+  }
+  .key:hover { background: #303a6a; }
+  .key:active { transform: scale(.94); }
+  .key.op { background: #2a3a63; }
+  .key.wide { flex: 1.6 1 0; font-size: 14px; letter-spacing: 1px; }
+  .key.enter { background: linear-gradient(90deg, #2f7fa8, #2f9d6b); color: #fff; }
+  .key.correct { background: var(--green); color: #fff; }
+  .key.present { background: var(--yellow); color: #241d00; }
+  .key.absent { background: #262b45; color: #6b739c; }
+
+  /* ---------- 提示 ---------- */
+  #toast {
+    position: fixed; top: 14px; left: 50%; transform: translateX(-50%) translateY(-24px);
+    background: #e8617a; color: #2b0410; font-weight: 700; font-size: 13px;
+    padding: 9px 16px; border-radius: 20px; opacity: 0; pointer-events: none;
+    transition: .2s; z-index: 40; max-width: 90vw; text-align: center;
+  }
+  #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  #toast.info { background: #dfe6ff; color: #17203f; }
+
+  /* ---------- 结算 ---------- */
+  #overlay {
+    position: fixed; inset: 0; background: rgba(6,9,22,.78);
+    display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50;
+    backdrop-filter: blur(3px);
+  }
+  #overlay.show { display: flex; animation: fade .2s; }
+  .modal {
+    width: 100%; max-width: 500px; max-height: 88vh; overflow-y: auto;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 20px;
+  }
+  .modal h3 { font-size: 24px; text-align: center; letter-spacing: 2px; }
+  .modal h3.win { color: #7ee2a8; }
+  .modal h3.lose { color: var(--red); }
+  .modal .sub { text-align: center; color: var(--dim); font-size: 13px; margin-top: 6px; }
+  .answer { margin: 16px auto 4px; }
+  .answer .hrow { gap: 4px; }
+  .answer .tile {
+    width: var(--ans, 40px); height: var(--ans, 40px);
+    font-size: calc(var(--ans, 40px) * .55);
+    background: #233a56; border-color: var(--accent); color: #fff;
+  }
+  .hrow { display: flex; gap: 5px; justify-content: center; flex-wrap: wrap; }
+  .hist { margin-top: 18px; display: grid; gap: 7px; }
+  .hist .hrow { gap: 3px; }
+  .hist .tile { width: var(--hs, 26px); height: var(--hs, 26px); font-size: calc(var(--hs, 26px) * .58); border-radius: 5px; }
+  .hist .tile.ok { outline: 2px solid var(--green); outline-offset: 1px; }
+  .hist-label { text-align: center; font-size: 12px; color: var(--dim); margin-bottom: 6px; letter-spacing: 1px; }
+</style>
+</head>
+<body>
+
+<h1>SUMZLE</h1>
+<div class="subtitle">后台已生成一个等式，猜出它的表达式</div>
+
+<!-- ============ 难度选择 ============ -->
+<section id="setup-screen" class="screen active">
+  <div class="card">
+    <h2>选择难度</h2>
+    <div class="diff-list" id="diff-list"></div>
+  </div>
+
+  <div class="card">
+    <h2>猜测次数</h2>
+    <div class="seg" id="guess-seg"></div>
+  </div>
+
+  <div class="card">
+    <h2>规则</h2>
+    <div class="legend">
+      <div class="legend-row"><span class="chip g">5</span>字符存在于目标等式中，且位置正确</div>
+      <div class="legend-row"><span class="chip y">5</span>字符存在于目标等式中，但位置不对</div>
+      <div class="legend-row"><span class="chip x">5</span>字符未出现在目标等式中</div>
+    </div>
+    <p style="font-size:12.5px;color:var(--dim);margin-top:12px;line-height:1.7">
+      矩阵共 <b style="color:var(--text)">m 行 n 列</b>：m 是猜测次数，n 是目标等式的字符数。<br>
+      每个数字、小数点、运算符、等号各算 1 个字符（如 <b style="color:var(--text)">12+3=15</b> 是 7 个字符）。<br>
+      每次必须输满一行，且提交的是<b style="color:var(--text)">成立的等式</b>；等号不必在最后，
+      <b style="color:var(--text)">a=b+c</b>、<b style="color:var(--text)">a×b=c-d</b> 都可以。<br>
+      在 m 次内猜中即胜利。
+    </p>
+  </div>
+
+  <button class="btn" id="start-btn">开 始 游 戏</button>
+</section>
+
+<!-- ============ 对局 ============ -->
+<section id="game-screen" class="screen">
+  <div class="hud">
+    <span class="badge">难度 <b id="hud-diff">-</b></span>
+    <span class="badge">剩余 <b id="hud-left">0</b> 次</span>
+    <span class="badge">等式 <b id="hud-len">0</b> 个字符</span>
+    <span class="spacer"></span>
+    <button id="quit-btn">放弃并返回</button>
+  </div>
+  <div id="board-wrap"><div id="board"></div></div>
+  <div id="keyboard"></div>
+</section>
+
+<div id="toast"></div>
+
+<!-- ============ 结算 ============ -->
+<div id="overlay">
+  <div class="modal">
+    <h3 id="res-title">游戏结束</h3>
+    <div class="sub" id="res-sub"></div>
+    <div class="sub" style="margin-top:14px;letter-spacing:1px">目 标 等 式</div>
+    <div class="answer" id="res-answer"></div>
+    <div class="hist">
+      <div class="hist-label">猜测过程</div>
+      <div id="res-hist"></div>
+    </div>
+    <button class="btn" id="again-btn">再 来 一 局</button>
+    <button class="btn ghost" id="again-same-btn">用同样难度再玩一次</button>
+  </div>
+</div>
+
+<!-- CORE-START -->
+<script>
+var SumzleCore = (function () {
+  'use strict';
+
+  var OPS = ['+', '-', '×', '÷'];
+  var ALLOWED = '0123456789.=+-×÷';
+
+  var DIFFICULTIES = {
+    easy: {
+      id: 'easy', label: '简单', ops: ['+', '-'], decimal: false, min: 6, max: 8,
+      tag: 'a±b=c', desc: '只有<b>整数加减法</b>，等式总长度 <b>6 - 8</b> 个字符'
+    },
+    medium: {
+      id: 'medium', label: '中等', ops: OPS, decimal: false, min: 7, max: 12,
+      tag: '±×÷', desc: '<b>整数</b>加减乘除，等式总长度 <b>7 - 12</b> 个字符'
+    },
+    hard: {
+      id: 'hard', label: '困难', ops: OPS, decimal: true, min: 9, max: 16,
+      tag: '小数', desc: '<b>整数或小数</b>加减乘除，等式总长度 <b>9 - 16</b> 个字符'
+    }
+  };
+
+  var FALLBACK = { easy: '12+3=15', medium: '24÷6=4', hard: '12.5+3.5=16' };
+
+  /* ---------- 解析与求值 ---------- */
+
+  // 数字必须是规范写法：不带前导 0，小数部分不为空且末尾无多余的 0
+  function parseNumberText(t) {
+    if (!/^\d+(\.\d+)?$/.test(t)) return null;
+    if (t.length > 1 && t.charAt(0) === '0' && t.charAt(1) !== '.') return null;
+    if (t.indexOf('.') >= 0 && /0$/.test(t)) return null;
+    var v = parseFloat(t);
+    return isFinite(v) ? v : null;
+  }
+
+  // 单侧算式：number (op number)*，乘除优先于加减
+  function parseSide(s) {
+    if (s === '') return { ok: false, reason: '有一边是空的' };
+    var toks = [], i = 0;
+    while (i < s.length) {
+      var c = s.charAt(i);
+      if (/[0-9.]/.test(c)) {
+        var j = i;
+        while (j < s.length && /[0-9.]/.test(s.charAt(j))) j++;
+        var v = parseNumberText(s.slice(i, j));
+        if (v === null) return { ok: false, reason: '数字 ' + s.slice(i, j) + ' 写法不合法' };
+        toks.push({ num: v });
+        i = j;
+      } else if (OPS.indexOf(c) >= 0) {
+        toks.push({ op: c });
+        i++;
+      } else {
+        return { ok: false, reason: '字符 ' + c + ' 不合法' };
+      }
+    }
+    if (toks.length % 2 === 0) return { ok: false, reason: '运算符不能出现在两端' };
+    for (var k = 0; k < toks.length; k++) {
+      if (k % 2 === 0 && !toks[k].num && toks[k].num !== 0) return { ok: false, reason: '运算符位置不正确' };
+      if (k % 2 === 1 && !toks[k].op) return { ok: false, reason: '两个数字之间缺少运算符' };
+    }
+
+    // 先算乘除（合成一项），再算加减
+    var terms = [toks[0].num], signs = [''];
+    for (var m = 1; m < toks.length; m += 2) {
+      var op = toks[m].op, rhs = toks[m + 1].num;
+      if (op === '×') {
+        terms[terms.length - 1] *= rhs;
+      } else if (op === '÷') {
+        if (rhs === 0) return { ok: false, reason: '除数不能为 0' };
+        terms[terms.length - 1] /= rhs;
+      } else {
+        terms.push(rhs);
+        signs.push(op);
+      }
+    }
+    var total = terms[0];
+    for (var t = 1; t < terms.length; t++) {
+      total = signs[t] === '+' ? total + terms[t] : total - terms[t];
+    }
+    return { ok: true, value: total };
+  }
+
+  function almostEqual(a, b) {
+    return Math.abs(a - b) <= 1e-9 * Math.max(1, Math.abs(a), Math.abs(b));
+  }
+
+  // 整条等式：必须恰好一个等号，两边数值相等
+  function parseEquation(str) {
+    var parts = String(str).split('=');
+    if (parts.length !== 2) {
+      return { ok: false, reason: parts.length < 2 ? '还缺少等号' : '等号只能有一个' };
+    }
+    var L = parseSide(parts[0]);
+    if (!L.ok) return { ok: false, reason: '等号左边：' + L.reason };
+    var R = parseSide(parts[1]);
+    if (!R.ok) return { ok: false, reason: '等号右边：' + R.reason };
+    if (!almostEqual(L.value, R.value)) {
+      return { ok: false, reason: '两边不相等（' + fmtShort(L.value) + ' ≠ ' + fmtShort(R.value) + '）' };
+    }
+    return { ok: true, value: L.value };
+  }
+
+  function fmtShort(v) {
+    var r = Math.round(v * 1000) / 1000;
+    return String(r);
+  }
+
+  // 提交检查：长度必须刚好等于目标长度，且是成立的等式
+  function checkGuess(text, expectedLength) {
+    if (text.length !== expectedLength) {
+      return { ok: false, reason: '必须输满 ' + expectedLength + ' 个字符（当前 ' + text.length + ' 个）' };
+    }
+    for (var i = 0; i < text.length; i++) {
+      if (ALLOWED.indexOf(text.charAt(i)) < 0) {
+        return { ok: false, reason: '字符 ' + text.charAt(i) + ' 不能输入' };
+      }
+    }
+    var p = parseEquation(text);
+    if (!p.ok) return { ok: false, reason: p.reason };
+    return { ok: true };
+  }
+
+  /* ---------- 打分（Wordle 式，带重复字符计数） ---------- */
+
+  var RANK = { absent: 0, present: 1, correct: 2 };
+
+  function scoreGuess(guess, target) {
+    var n = Math.min(guess.length, target.length);
+    var out = new Array(n);
+    var pool = {};
+    var i;
+    for (i = 0; i < n; i++) {
+      if (guess.charAt(i) !== target.charAt(i)) pool[target.charAt(i)] = (pool[target.charAt(i)] || 0) + 1;
+    }
+    for (i = 0; i < n; i++) out[i] = guess.charAt(i) === target.charAt(i) ? 'correct' : 'absent';
+    for (i = 0; i < n; i++) {
+      if (out[i] === 'correct') continue;
+      var c = guess.charAt(i);
+      if ((pool[c] || 0) > 0) { out[i] = 'present'; pool[c]--; }
+    }
+    return out;
+  }
+
+  /* ---------- 目标等式生成 ---------- */
+
+  function randInt(min, max) { return min + Math.floor(Math.random() * (max - min + 1)); }
+  function pickOne(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+
+  // 只接受 2 位以内小数、且大于 0 的值，返回规范字符串
+  function formatValue(v) {
+    if (!isFinite(v) || v <= 0) return null;
+    var scaled = Math.round(v * 100);
+    if (Math.abs(v * 100 - scaled) > 1e-6) return null;
+    var r = scaled / 100;
+    if (r === Math.floor(r)) return String(Math.floor(r));
+    var s = r.toFixed(2);
+    if (s.charAt(s.length - 1) === '0') s = s.slice(0, s.length - 1);
+    return s;
+  }
+
+  function randomOperand(cfg) {
+    if (cfg.decimal && Math.random() < 0.45) {
+      var frac = randInt(1, 9) / 10;
+      var t = Math.random();
+      if (t < 0.12) return frac;
+      if (t < 0.62) return randInt(1, 9) + frac;
+      return randInt(10, 99) + frac;
+    }
+    var k = Math.random();
+    if (cfg.id === 'easy') return k < 0.5 ? randInt(1, 9) : randInt(10, 99);
+    if (k < 0.4) return randInt(1, 9);
+    if (k < 0.86) return randInt(10, 99);
+    return randInt(100, 999);
+  }
+
+  function applyOp(op, a, b) {
+    if (op === '+') return a + b;
+    if (op === '-') return a - b;
+    if (op === '×') return a * b;
+    return b === 0 ? null : a / b;
+  }
+
+  // 形如 a±b=c 或 c=a±b（等号不在末尾）
+  function twoTermCandidate(cfg) {
+    var op = pickOne(cfg.ops);
+    var a, b, c;
+    if (op === '-') { b = randomOperand(cfg); c = randomOperand(cfg); a = b + c; }
+    else if (op === '÷') { b = randomOperand(cfg); c = randomOperand(cfg); a = b * c; }
+    else { a = randomOperand(cfg); b = randomOperand(cfg); c = applyOp(op, a, b); }
+    var fa = formatValue(a), fb = formatValue(b), fc = formatValue(c);
+    if (!fa || !fb || !fc) return null;
+    return Math.random() < 0.5 ? fa + op + fb + '=' + fc : fc + '=' + fa + op + fb;
+  }
+
+  // 形如 a op b = c op d（等号在中间）
+  function fourTermCandidate(cfg) {
+    var op1 = pickOne(cfg.ops), op2 = pickOne(cfg.ops);
+    var a, b, x;
+    if (op1 === '-') { b = randomOperand(cfg); x = randomOperand(cfg); a = b + x; }
+    else if (op1 === '÷') { b = randomOperand(cfg); x = randomOperand(cfg); a = b * x; }
+    else { a = randomOperand(cfg); b = randomOperand(cfg); x = applyOp(op1, a, b); }
+    if (x === null || !(x > 0)) return null;
+
+    var c, d;
+    if (op2 === '-') { d = randomOperand(cfg); c = x + d; }
+    else if (op2 === '+') { c = randomOperand(cfg); d = x - c; }
+    else if (op2 === '÷') { d = randomOperand(cfg); c = x * d; }
+    else { c = randomOperand(cfg); d = c > 0 ? x / c : null; }
+
+    var fa = formatValue(a), fb = formatValue(b), fc = formatValue(c), fd = formatValue(d);
+    if (!fa || !fb || !fc || !fd) return null;
+    return fa + op1 + fb + '=' + fc + op2 + fd;
+  }
+
+  function generateTarget(difficultyId) {
+    var cfg = DIFFICULTIES[difficultyId] || DIFFICULTIES.easy;
+    var wantDecimal = cfg.decimal && Math.random() < 0.7;
+    for (var i = 0; i < 60000; i++) {
+      var s = Math.random() < 0.55 ? twoTermCandidate(cfg) : fourTermCandidate(cfg);
+      if (!s) continue;
+      if (s.length < cfg.min || s.length > cfg.max) continue;
+      if (!cfg.decimal && s.indexOf('.') >= 0) continue;
+      if (wantDecimal && s.indexOf('.') < 0) continue;
+      if (!parseEquation(s).ok) continue;
+      // 目标里同一个字符占满整行会让游戏失去意义，跳过这种极端情况
+      if (isAllSameChar(s)) continue;
+      return s;
+    }
+    return FALLBACK[cfg.id];
+  }
+
+  function isAllSameChar(s) {
+    for (var i = 1; i < s.length; i++) if (s.charAt(i) !== s.charAt(0)) return false;
+    return true;
+  }
+
+  return {
+    OPS: OPS,
+    ALLOWED: ALLOWED,
+    DIFFICULTIES: DIFFICULTIES,
+    RANK: RANK,
+    parseEquation: parseEquation,
+    checkGuess: checkGuess,
+    scoreGuess: scoreGuess,
+    generateTarget: generateTarget,
+    formatValue: formatValue
+  };
+})();
+</script>
+<!-- CORE-END -->
+
+<script>
+(function () {
+  'use strict';
+  var C = SumzleCore;
+  var $ = function (id) { return document.getElementById(id); };
+
+  var state = {
+    difficulty: 'easy',
+    maxGuesses: 5,
+    target: '',
+    n: 0,
+    current: [],
+    guesses: [],
+    busy: false,
+    playing: false
+  };
+
+  /* ---------- 难度 / 次数 选择 ---------- */
+
+  var diffList = $('diff-list');
+  ['easy', 'medium', 'hard'].forEach(function (id) {
+    var cfg = C.DIFFICULTIES[id];
+    var b = document.createElement('button');
+    b.className = 'diff ' + id;
+    b.dataset.diff = id;
+    b.innerHTML = '<span class="tag">' + cfg.tag + '</span><span class="desc"><b>' + cfg.label + '</b> · ' + cfg.desc + '</span>';
+    b.addEventListener('click', function () {
+      state.difficulty = id;
+      Array.prototype.forEach.call(diffList.children, function (el) { el.classList.toggle('sel', el === b); });
+    });
+    diffList.appendChild(b);
+  });
+  diffList.children[0].classList.add('sel');
+
+  var seg = $('guess-seg');
+  [3, 4, 5, 6, 8].forEach(function (m) {
+    var b = document.createElement('button');
+    b.textContent = m;
+    b.dataset.guesses = m;
+    b.className = m === 5 ? 'sel' : '';
+    b.addEventListener('click', function () {
+      state.maxGuesses = m;
+      Array.prototype.forEach.call(seg.children, function (el) { el.classList.remove('sel'); });
+      b.classList.add('sel');
+    });
+    seg.appendChild(b);
+  });
+
+  /* ---------- 键盘 ---------- */
+
+  var KEYS = [
+    ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0'],
+    ['+', '-', '×', '÷', '=', '.'],
+    ['⌫', '提交']
+  ];
+  var keyEls = {};
+  var keyboardEl = $('keyboard');
+  KEYS.forEach(function (row) {
+    var r = document.createElement('div');
+    r.className = 'krow';
+    row.forEach(function (k) {
+      var b = document.createElement('button');
+      b.className = 'key';
+      b.textContent = k;
+      if ('+-×÷=.'.indexOf(k) >= 0) b.classList.add('op');
+      if (k === '⌫' || k === '提交') b.classList.add('wide');
+      if (k === '提交') b.classList.add('enter');
+      b.addEventListener('click', function () { onKey(k); });
+      keyEls[k] = b;
+      r.appendChild(b);
+    });
+    keyboardEl.appendChild(r);
+  });
+
+  function resetKeys() {
+    Object.keys(keyEls).forEach(function (k) {
+      keyEls[k].classList.remove('correct', 'present', 'absent');
+    });
+  }
+
+  function paintKeys(guess, colors) {
+    for (var i = 0; i < guess.length; i++) {
+      var k = guess.charAt(i);
+      var el = keyEls[k];
+      if (!el) continue;
+      var cur = el.classList.contains('correct') ? 'correct'
+        : el.classList.contains('present') ? 'present'
+          : el.classList.contains('absent') ? 'absent' : null;
+      if (cur && C.RANK[cur] >= C.RANK[colors[i]]) continue;
+      if (cur === 'absent' && colors[i] === 'absent') continue;
+      el.classList.remove('correct', 'present', 'absent');
+      el.classList.add(colors[i]);
+    }
+  }
+
+  /* ---------- 棋盘 ---------- */
+
+  var boardEl = $('board');
+  var rows = [];
+
+  function buildBoard() {
+    boardEl.innerHTML = '';
+    rows = [];
+    boardEl.style.setProperty('--cols', state.n);
+    for (var r = 0; r < state.maxGuesses; r++) {
+      var row = document.createElement('div');
+      row.className = 'row';
+      var tiles = [];
+      for (var c = 0; c < state.n; c++) {
+        var t = document.createElement('div');
+        t.className = 'tile';
+        row.appendChild(t);
+        tiles.push(t);
+      }
+      boardEl.appendChild(row);
+      rows.push(tiles);
+    }
+    layoutTiles();
+  }
+
+  function layoutTiles() {
+    var vw = window.innerWidth || document.documentElement.clientWidth || 360;
+    var gap = state.n >= 13 ? 4 : state.n >= 10 ? 5 : 6;
+    var avail = Math.max(200, Math.min(vw - 28, 560));
+    var size = Math.floor((avail - (state.n - 1) * gap) / state.n);
+    size = Math.max(22, Math.min(54, size));
+    boardEl.style.setProperty('--tile', size + 'px');
+    boardEl.style.setProperty('--gap', gap + 'px');
+  }
+  window.addEventListener('resize', function () { if (state.playing) layoutTiles(); });
+
+  function renderCurrent() {
+    var tiles = rows[state.guesses.length];
+    if (!tiles) return;
+    for (var i = 0; i < state.n; i++) {
+      var ch = state.current[i] || '';
+      tiles[i].textContent = ch;
+      tiles[i].classList.toggle('filled', !!ch);
+    }
+  }
+
+  function shake() {
+    boardEl.classList.remove('shake');
+    void boardEl.offsetWidth;
+    boardEl.classList.add('shake');
+  }
+
+  /* ---------- 提示 ---------- */
+
+  var toastEl = $('toast'), toastTimer = null;
+  function toast(msg, info) {
+    toastEl.textContent = msg;
+    toastEl.classList.toggle('info', !!info);
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 1900);
+  }
+
+  /* ---------- 输入与提交 ---------- */
+
+  function onKey(k) {
+    if (!state.playing || state.busy) return;
+    if (k === '⌫') return backspace();
+    if (k === '提交') return submit();
+    typeChar(k);
+  }
+
+  function typeChar(ch) {
+    if (C.ALLOWED.indexOf(ch) < 0) return;
+    if (state.current.length >= state.n) {
+      state.current[state.n - 1] = ch;
+      renderCurrent();
+      return;
+    }
+    state.current.push(ch);
+    renderCurrent();
+  }
+
+  function backspace() {
+    state.current.pop();
+    renderCurrent();
+  }
+
+  function submit() {
+    if (!state.playing || state.busy) return;
+    var text = state.current.join('');
+    var res = C.checkGuess(text, state.n);
+    if (!res.ok) {
+      toast(res.reason);
+      shake();
+      return;
+    }
+    state.busy = true;
+    var colors = C.scoreGuess(text, state.target);
+    revealRow(state.guesses.length, text, colors, function () {
+      state.guesses.push({ text: text, colors: colors });
+      paintKeys(text, colors);
+      state.current = [];
+      $('hud-left').textContent = state.maxGuesses - state.guesses.length;
+      renderCurrent();
+      state.busy = false;
+
+      if (text === state.target) {
+        bumpRow(state.guesses.length - 1);
+        state.playing = false;
+        setTimeout(function () { finish(true); }, 1100);
+      } else if (state.guesses.length >= state.maxGuesses) {
+        state.playing = false;
+        setTimeout(function () { finish(false); }, 500);
+      }
+    });
+  }
+
+  function revealRow(r, text, colors, done) {
+    var tiles = rows[r], step = text.length > 12 ? 95 : 150;
+    for (var i = 0; i < text.length; i++) {
+      (function (i) {
+        var t = tiles[i];
+        t.textContent = text.charAt(i);
+        t.classList.remove('filled');
+        setTimeout(function () { t.classList.add('flip'); }, i * step);
+        setTimeout(function () { t.classList.add(colors[i]); }, i * step + 100);
+      })(i);
+    }
+    setTimeout(done, text.length * step + 320);
+  }
+
+  function bumpRow(r) {
+    rows[r].forEach(function (t, i) {
+      setTimeout(function () { t.classList.add('bump'); }, i * 60);
+    });
+  }
+
+  /* ---------- 流程 ---------- */
+
+  function showScreen(name) {
+    $('setup-screen').classList.toggle('active', name === 'setup');
+    $('game-screen').classList.toggle('active', name === 'game');
+  }
+
+  function startGame() {
+    state.target = C.generateTarget(state.difficulty);
+    state.n = state.target.length;
+    state.current = [];
+    state.guesses = [];
+    state.busy = false;
+    state.playing = true;
+    resetKeys();
+    buildBoard();
+    $('hud-diff').textContent = C.DIFFICULTIES[state.difficulty].label;
+    $('hud-left').textContent = state.maxGuesses;
+    $('hud-len').textContent = state.n;
+    $('overlay').classList.remove('show');
+    showScreen('game');
+  }
+
+  function miniTiles(text, colors, cls) {
+    var wrap = document.createElement('div');
+    wrap.className = 'hrow';
+    for (var i = 0; i < text.length; i++) {
+      var t = document.createElement('div');
+      t.className = 'tile' + (colors ? ' ' + colors[i] : '') + (cls || '');
+      t.textContent = text.charAt(i);
+      wrap.appendChild(t);
+    }
+    return wrap;
+  }
+
+  function finish(win) {
+    var title = $('res-title');
+    title.textContent = win ? '🎉 猜对了！' : '游戏结束';
+    title.className = win ? 'win' : 'lose';
+    $('res-sub').textContent = win
+      ? '你用 ' + state.guesses.length + ' 次猜出了 ' + C.DIFFICULTIES[state.difficulty].label + ' 难度的等式'
+      : '很遗憾，' + state.maxGuesses + ' 次机会用完了';
+
+    var ans = $('res-answer');
+    var hist = $('res-hist');
+    // 方块按等式长度自适应，保证目标等式始终排在一行
+    var avail = Math.min(428, Math.max(200, (window.innerWidth || 360) - 72));
+    ans.style.setProperty('--ans', Math.max(16, Math.min(40, Math.floor((avail - (state.n - 1) * 4) / state.n))) + 'px');
+    hist.style.setProperty('--hs', Math.max(14, Math.min(26, Math.floor((avail - (state.n - 1) * 3) / state.n))) + 'px');
+
+    ans.innerHTML = '';
+    ans.appendChild(miniTiles(state.target));
+
+    hist.innerHTML = '';
+    state.guesses.forEach(function (g) {
+      hist.appendChild(miniTiles(g.text, g.colors, g.text === state.target ? ' ok' : ''));
+    });
+    $('overlay').classList.add('show');
+  }
+
+  function backToSetup() {
+    state.playing = false;
+    state.busy = false;
+    $('overlay').classList.remove('show');
+    showScreen('setup');
+  }
+
+  $('start-btn').addEventListener('click', startGame);
+  $('again-btn').addEventListener('click', backToSetup);
+  $('again-same-btn').addEventListener('click', function () {
+    $('overlay').classList.remove('show');
+    startGame();
+  });
+  $('quit-btn').addEventListener('click', function () {
+    if (state.guesses.length || state.current.length) {
+      if (!window.confirm('这局还没结束，确定放弃并返回难度选择吗？')) return;
+    }
+    backToSetup();
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (!state.playing || state.busy) return;
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    var k = e.key;
+    if (C.ALLOWED.indexOf(k) >= 0) { typeChar(k); e.preventDefault(); return; }
+    if (k === '*' || k === 'x' || k === 'X') { typeChar('×'); return; }
+    if (k === '/') { typeChar('÷'); return; }
+    if (k === 'Backspace') { backspace(); e.preventDefault(); return; }
+    if (k === 'Enter') { submit(); e.preventDefault(); return; }
+  });
+
+  window.Sumzle = { state: state, startGame: startGame, typeChar: typeChar, submit: submit };
+})();
+</script>
+
+</body>
+</html>

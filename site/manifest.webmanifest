@@ -1,0 +1,14 @@
+{
+  "name": "Qoder Workshop · 工具合集",
+  "short_name": "Workshop",
+  "description": "一些好玩好用的 HTML 小工具，单文件、离线可用、零依赖。",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b0d14",
+  "theme_color": "#0b0d14",
+  "lang": "zh-CN",
+  "icons": [
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
