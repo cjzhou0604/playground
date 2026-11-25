@@ -1,7 +1,7 @@
 /* 工具目录数据 —— 想上架新工具，把 HTML 放进本目录，然后在 QW_TOOLS 里加一条即可。 */
 
 window.QW_SITE = {
-  repo: '{{REPO_URL}}'
+  repo: 'https://github.com/cjzhou0604/playground'
 };
 
 window.QW_TOOLS = [

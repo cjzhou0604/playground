@@ -3,7 +3,7 @@
 一些自己动手写的 HTML 小工具，集中放在这里，并通过 GitHub Pages 对外访问。
 每个工具都是一个独立的 `.html` 文件，不依赖网络、不需要安装，直接双击就能打开。
 
-**在线地址：** https://{{PAGES_URL}}
+**在线地址：** https://cjzhou0604.github.io/playground/
 
 ## 目录结构
 
