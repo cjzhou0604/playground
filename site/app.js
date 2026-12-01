@@ -55,6 +55,14 @@
       return '<div class="thumb-art art-mx"><span class="bars"></span><table>' + body +
              '</table><span class="bars"></span></div>';
     }
+    if (spec.kind === 'word') {
+      return '<div class="thumb-art art-word">' +
+        '<div class="wcard"><b>' + esc(spec.word) + '</b>' +
+          '<span>' + esc(spec.pos) + ' ' + esc(spec.cn) + '</span></div>' +
+        '<div class="wacts"><i class="w-no">' + esc(spec.unknown) + '</i>' +
+          '<i class="w-yes">' + esc(spec.known) + '</i></div>' +
+        '</div>';
+    }
     return '';
   }
 

@@ -6,6 +6,32 @@ window.QW_SITE = {
 
 window.QW_TOOLS = [
   {
+    slug: 'english-vocab',
+    name: '单词本',
+    en: 'English Vocab',
+    file: 'tools/english-vocab.html',
+    category: 'study',
+    accent: '#7181ff',
+    ink: '#0d1220',
+    updated: '2026-12-01',
+    desc: '英语单词背诵：按熟悉度加权抽卡复习，中英双向；测试可选四选一或默写，配套正确率统计与错题回顾，词库可自建或导入。',
+    feats: [
+      '内置 107 个词条，含词性、中文释义和英文释义',
+      '复习按熟悉度加权抽卡，越生的词出现越多，中英双向',
+      '测试可自定题量与题型：四选一或默写，考完看正确率与错题',
+      '词库增删改、批量删除、JSON 导入导出，进度自动存在本机'
+    ],
+    tags: ['英语', '背单词', '自测', '复习', '离线'],
+    art: {
+      kind: 'word',
+      word: 'peculiar',
+      pos: 'adj.',
+      cn: '怪异的；不寻常的',
+      known: '熟悉',
+      unknown: '不熟悉'
+    }
+  },
+  {
     slug: 'sumzle',
     name: 'Sumzle',
     en: '猜等式',

@@ -19,7 +19,8 @@
 └── tools/                      # 每个工具一个独立 HTML 文件
     ├── Sumzle.html             # 猜等式数学游戏
     ├── vector-minesweeper.html # 向量扫雷
-    └── matrix-calculator.html  # 矩阵计算器
+    ├── matrix-calculator.html  # 矩阵计算器
+    └── english-vocab.html      # 单词本 · 英语单词背诵
 ```
 
 ## 收录的工具
@@ -29,6 +30,7 @@
 | Sumzle | `tools/Sumzle.html` | Wordle 变体，答案是一条等式，三档难度、可配猜测次数 |
 | 向量扫雷 | `tools/vector-minesweeper.html` | 每个雷是一个单位向量，提示数字是周围雷向量和的模长 |
 | 矩阵计算器 | `tools/matrix-calculator.html` | 分数精确计算的线性代数工作台：行列变换、行列式、逆、RREF、解 Ax=b、向量运算 |
+| 单词本 | `tools/english-vocab.html` | 熟悉度加权抽卡复习 + 四选一/默写测试，词库可自建、导入导出 |
 
 ## 本地预览
 
