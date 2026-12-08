@@ -823,7 +823,24 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,[tabindex]:focus
     ['entail', '牵涉；需要；使必要'],
     ['impair', '损害；削弱'],
     ['proficient', '熟练的；娴熟的；精通的'],
-    ['outlive', '比…活得长；（在…结束后）继续存在']
+    ['outlive', '比…活得长；（在…结束后）继续存在'],
+    ['usher', '引座员；把…引往，引导，引领；开创，开始，开启'],
+    ['compel', '强迫；迫使；使必须；引起（反应）'],
+    ['plummet', '暴跌；速降'],
+    ['lucrative', '赚大钱的；获利多的'],
+    ['flock', '（尤指同类人的）一大群；群集，聚集，蜂拥'],
+    ['boot camp', '新兵训练营；（青少年犯的）劳教营'],
+    ['associate', '联想，联系；交往，混在一起；表明支持；非正式的，准的，副的；联合的；同事，伙伴，合伙人'],
+    ['namely', '即；也就是'],
+    ['concede', '承认（某事属实）；让与，让步；允许；承认（比赛、选举等）失败'],
+    ['diminish', '减少；减弱，缩减，降低；贬低，贬损，轻视'],
+    ['amplify', '放大，增强（声音等）；阐发，充实'],
+    ['rigor', '谨慎；缜密；严谨；严格；严厉；艰苦，严酷'],
+    ['calibration', '标定；校准'],
+    ['conviction', '判罪；定罪；坚定的看法（或信念）；深信，坚信'],
+    ['equity', '股本；资产净值；公平；公正'],
+    ['prominent', '重要的；著名的；杰出的；显眼的，显著的；突出的'],
+    ['workforce', '全体员工；（国家或行业的）劳动力，劳动大军，劳动人口']
   ];
 
   var DEFAULT_DETAILS = {
@@ -933,10 +950,28 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,[tabindex]:focus
     'entail': ['v.', 'To involve something as a necessary part or result.'],
     'impair': ['v.', 'To damage or weaken something.'],
     'proficient': ['adj.', 'Skilled and competent at something.'],
-    'outlive': ['v.', 'To live longer than someone or something; to continue after something has ended.']
+    'outlive': ['v.', 'To live longer than someone or something; to continue after something has ended.'],
+    'usher': ['n./v.', 'A person who shows people where to sit in a church or hall; to guide someone somewhere; to be the beginning of something new.'],
+    'compel': ['v.', 'To force someone to do something; to make something necessary; to cause a reaction.'],
+    'plummet': ['v.', 'To fall suddenly and quickly from a high level or position.'],
+    'lucrative': ['adj.', 'Producing a large amount of money; making a large profit.'],
+    'flock': ['n./v.', 'A large group of people or animals; to gather or go somewhere in large numbers.'],
+    'boot camp': ['n.', 'A training camp for new members of the armed forces; a strict prison for young criminals.'],
+    'associate': ['n./v./adj.', 'A colleague or partner; to connect things in your mind; to spend time with someone; having a lower rank; joined with.'],
+    'namely': ['adv.', 'Used to introduce more exact and detailed information about something just mentioned.'],
+    'concede': ['v.', 'To admit that something is true; to give something away unwillingly; to admit that you have lost.'],
+    'diminish': ['v.', 'To become or make smaller, weaker or less; to make someone or something seem less important.'],
+    'amplify': ['v.', 'To increase the strength of something, especially sound; to add details to a story or statement.'],
+    'rigor': ['n.', 'The fact of being careful and paying great attention to detail; strictness; the difficult and unpleasant conditions of something.'],
+    'calibration': ['n.', 'The act of checking or adjusting an instrument so that it measures accurately.'],
+    'conviction': ['n.', 'A formal finding of guilt in court; a strong opinion or belief; the feeling of being sure about something.'],
+    'equity': ['n.', 'The value of a company\'s shares or property after debts are paid; fairness and justice.'],
+    'prominent': ['adj.', 'Important or well known; easily seen; sticking out.'],
+    'workforce': ['n.', 'All the people who work for a company or organization; all the people available for work in a country or area.']
   };
 
   var STORAGE_KEY = 'wordbook.v1';
+  var SEED_VERSION = 2;
 
   function $(sel) { return document.querySelector(sel); }
   function $$(sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); }
@@ -995,6 +1030,16 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,[tabindex]:focus
     });
   }
 
+  function mergeMissingDefaults() {
+    var seen = {};
+    words.forEach(function (w) { seen[w.en.toLowerCase()] = true; });
+    DEFAULT_DATA.forEach(function (pair) {
+      if (seen[pair[0].toLowerCase()]) return;
+      var info = defaultDetails(pair[0]);
+      words.push({ id: uid(), en: pair[0], cn: pair[1], pos: info.pos, edef: info.edef, fam: 0 });
+    });
+  }
+
   function loadData() {
     var stored = null;
     try { stored = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null'); } catch (e) { stored = null; }
@@ -1014,6 +1059,10 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,[tabindex]:focus
           fam: clamp(Math.round(Number(w.fam) || 0), 0, 5)
         };
       }).filter(Boolean);
+      if (Number(stored.seed) !== SEED_VERSION) {
+        mergeMissingDefaults();
+        saveData();
+      }
     } else {
       words = seedWords();
       saveData();
@@ -1022,7 +1071,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,[tabindex]:focus
 
   function saveData() {
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify({ v: 2, words: words }));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ v: 2, seed: SEED_VERSION, words: words }));
     } catch (e) {}
   }
 

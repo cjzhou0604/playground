@@ -1,0 +1,870 @@
+[
+  {
+    "en": "peculiar",
+    "cn": "怪异的；奇怪的；不寻常的；特有的，特殊的",
+    "pos": "adj.",
+    "edef": "Strange or unusual; belonging exclusively to one person or thing.",
+    "fam": 0
+  },
+  {
+    "en": "sick bag",
+    "cn": "（船或飞机上的）呕吐用袋，卫生袋",
+    "pos": "n.",
+    "edef": "A bag provided for passengers who feel sick, used for vomiting.",
+    "fam": 0
+  },
+  {
+    "en": "snobbery",
+    "cn": "势利态度（或行为）；自以为优越",
+    "pos": "n.",
+    "edef": "The attitude of people who look down on those they consider inferior.",
+    "fam": 0
+  },
+  {
+    "en": "exhilarating",
+    "cn": "使人兴奋的；令人激动的；令人高兴的",
+    "pos": "adj.",
+    "edef": "Making you feel very excited, happy and full of energy.",
+    "fam": 0
+  },
+  {
+    "en": "meritocracy",
+    "cn": "精英领导体制；英才管理制度",
+    "pos": "n.",
+    "edef": "A system in which power and success are based on ability and effort.",
+    "fam": 0
+  },
+  {
+    "en": "hierarchy",
+    "cn": "等级制度（尤指社会或组织）",
+    "pos": "n.",
+    "edef": "A system that ranks people or groups one above another.",
+    "fam": 0
+  },
+  {
+    "en": "self-righteous",
+    "cn": "以正人君子自居的；自以为正直的",
+    "pos": "adj.",
+    "edef": "Smugly convinced of your own moral superiority.",
+    "fam": 0
+  },
+  {
+    "en": "litany",
+    "cn": "（对一系列事件、原因等的）枯燥冗长的陈述",
+    "pos": "n.",
+    "edef": "A long and tedious recitation or list of complaints or problems.",
+    "fam": 0
+  },
+  {
+    "en": "crux",
+    "cn": "（难题或问题的）关键，最难点，症结",
+    "pos": "n.",
+    "edef": "The most important or difficult point of a problem.",
+    "fam": 0
+  },
+  {
+    "en": "revolve",
+    "cn": "旋转；环绕；转动",
+    "pos": "v.",
+    "edef": "To move in a circle around a central point; to rotate.",
+    "fam": 0
+  },
+  {
+    "en": "dock",
+    "cn": "扣除（部分工资等）",
+    "pos": "v.",
+    "edef": "To take away part of the pay owed to someone as a punishment.",
+    "fam": 0
+  },
+  {
+    "en": "syllabus",
+    "cn": "教学大纲",
+    "pos": "n.",
+    "edef": "An outline of the subjects taught in a course.",
+    "fam": 0
+  },
+  {
+    "en": "compatible",
+    "cn": "可共存的；可共用的；兼容的；（因志趣相投而）关系好的",
+    "pos": "adj.",
+    "edef": "Able to exist or be used together without conflict.",
+    "fam": 0
+  },
+  {
+    "en": "perverse",
+    "cn": "执拗的；任性的；不通情理的",
+    "pos": "adj.",
+    "edef": "Deliberately unreasonable, stubborn or contrary.",
+    "fam": 0
+  },
+  {
+    "en": "ambiguity",
+    "cn": "歧义；模棱两可的词；含混不清",
+    "pos": "n.",
+    "edef": "The quality of having more than one possible meaning.",
+    "fam": 0
+  },
+  {
+    "en": "ingenious",
+    "cn": "精巧的；新颖独特的；巧妙的；心灵手巧的",
+    "pos": "adj.",
+    "edef": "Clever, original and inventive; skillfully made.",
+    "fam": 0
+  },
+  {
+    "en": "monopoly",
+    "cn": "垄断；专营服务；独占；专利",
+    "pos": "n.",
+    "edef": "Exclusive control of a market or service by one company.",
+    "fam": 0
+  },
+  {
+    "en": "skinflint",
+    "cn": "吝啬鬼；铁公鸡",
+    "pos": "n.",
+    "edef": "A person who is very unwilling to spend or give money.",
+    "fam": 0
+  },
+  {
+    "en": "stingy",
+    "cn": "小气的；吝啬的",
+    "pos": "adj.",
+    "edef": "Unwilling to spend or give money; miserly.",
+    "fam": 0
+  },
+  {
+    "en": "spendthrift",
+    "cn": "花钱无度的人；挥霍者",
+    "pos": "n.",
+    "edef": "A person who spends money wastefully.",
+    "fam": 0
+  },
+  {
+    "en": "bestow",
+    "cn": "（将…）给予，授予，献给",
+    "pos": "v.",
+    "edef": "To give or present something as an honor or gift.",
+    "fam": 0
+  },
+  {
+    "en": "miser",
+    "cn": "吝啬鬼；守财奴",
+    "pos": "n.",
+    "edef": "A person who hoards money and spends as little as possible.",
+    "fam": 0
+  },
+  {
+    "en": "commodify",
+    "cn": "把…商品化",
+    "pos": "v.",
+    "edef": "To treat something as a product to be bought and sold.",
+    "fam": 0
+  },
+  {
+    "en": "boon",
+    "cn": "非常有用的东西；益处",
+    "pos": "n.",
+    "edef": "Something that is very helpful or beneficial.",
+    "fam": 0
+  },
+  {
+    "en": "analogy",
+    "cn": "类比；比拟；比喻",
+    "pos": "n.",
+    "edef": "A comparison between two things that are similar in some way.",
+    "fam": 0
+  },
+  {
+    "en": "blanch",
+    "cn": "（受惊吓）脸发白；焯（蔬菜等）",
+    "pos": "v.",
+    "edef": "To turn pale, especially from fear; to briefly boil vegetables.",
+    "fam": 0
+  },
+  {
+    "en": "dubious",
+    "cn": "怀疑的；无把握的；可疑的；不可信的",
+    "pos": "adj.",
+    "edef": "Doubtful or uncertain; probably not honest or reliable.",
+    "fam": 0
+  },
+  {
+    "en": "thrall",
+    "cn": "受…控制；深受…影响",
+    "pos": "n.",
+    "edef": "The state of being under the control or influence of someone or something.",
+    "fam": 0
+  },
+  {
+    "en": "incentive",
+    "cn": "激励；刺激；鼓励",
+    "pos": "n.",
+    "edef": "Something that encourages someone to do something.",
+    "fam": 0
+  },
+  {
+    "en": "bureaucracy",
+    "cn": "官僚主义；官僚作风",
+    "pos": "n.",
+    "edef": "A system of management with many complicated rules and procedures.",
+    "fam": 0
+  },
+  {
+    "en": "culprit",
+    "cn": "犯错的人；罪犯；肇事者",
+    "pos": "n.",
+    "edef": "The person responsible for a fault, crime or problem.",
+    "fam": 0
+  },
+  {
+    "en": "reinforcement",
+    "cn": "（感情或思想等的）巩固，加强，强化",
+    "pos": "n.",
+    "edef": "The act of making a feeling, idea or behavior stronger.",
+    "fam": 0
+  },
+  {
+    "en": "prone",
+    "cn": "易于遭受；有做（坏事）的倾向；俯卧的",
+    "pos": "adj.",
+    "edef": "Likely to suffer from or do something; lying face down.",
+    "fam": 0
+  },
+  {
+    "en": "enshrine",
+    "cn": "把（法律、权利等）奉为神圣；把…庄严地载入",
+    "pos": "v.",
+    "edef": "To preserve a right or law in a form that is respected and protected.",
+    "fam": 0
+  },
+  {
+    "en": "homestead",
+    "cn": "家宅；（尤指）农庄；宅地",
+    "pos": "n.",
+    "edef": "A house with its surrounding land, especially a farm.",
+    "fam": 0
+  },
+  {
+    "en": "blast",
+    "cn": "爆炸；冲击波；轰鸣；严厉的批评；炸毁；猛烈抨击",
+    "pos": "n./v.",
+    "edef": "An explosion or loud noise; to blow up or criticize severely.",
+    "fam": 0
+  },
+  {
+    "en": "spit",
+    "cn": "吐，唾（唾沫、食物等）；啐唾沫",
+    "pos": "v.",
+    "edef": "To send saliva out of the mouth.",
+    "fam": 0
+  },
+  {
+    "en": "spill",
+    "cn": "（使）洒出，泼出，溢出；蜂拥而出；洒出（量）",
+    "pos": "v.",
+    "edef": "To let liquid flow over the edge of a container; to rush out.",
+    "fam": 0
+  },
+  {
+    "en": "tender",
+    "cn": "和善的；温柔的；亲切的；嫩的；柔软的；投标",
+    "pos": "adj./v.",
+    "edef": "Gentle and kind; soft or easy to cut; to offer formally.",
+    "fam": 0
+  },
+  {
+    "en": "myriad",
+    "cn": "无数；大量",
+    "pos": "n./adj.",
+    "edef": "A very large or countless number of things.",
+    "fam": 0
+  },
+  {
+    "en": "squander",
+    "cn": "浪费，挥霍（金钱、时间等）",
+    "pos": "v.",
+    "edef": "To waste money, time or opportunities.",
+    "fam": 0
+  },
+  {
+    "en": "resentful",
+    "cn": "感到气愤的；憎恨的；愤慨的",
+    "pos": "adj.",
+    "edef": "Feeling angry or bitter about unfair treatment.",
+    "fam": 0
+  },
+  {
+    "en": "flounder",
+    "cn": "不知所措；支吾；困难重重；艰苦挣扎",
+    "pos": "v.",
+    "edef": "To struggle helplessly; to be in serious difficulty.",
+    "fam": 0
+  },
+  {
+    "en": "bullish",
+    "cn": "对未来有信心的；积极乐观的",
+    "pos": "adj.",
+    "edef": "Confident and optimistic about the future.",
+    "fam": 0
+  },
+  {
+    "en": "scrupulous",
+    "cn": "仔细的；细致的；一丝不苟的；审慎正直的",
+    "pos": "adj.",
+    "edef": "Very careful and thorough; morally principled.",
+    "fam": 0
+  },
+  {
+    "en": "wince",
+    "cn": "（因痛苦或尴尬）龇牙咧嘴，皱眉蹙额",
+    "pos": "v.",
+    "edef": "To make a brief expression of pain or embarrassment.",
+    "fam": 0
+  },
+  {
+    "en": "scowl",
+    "cn": "怒视；怒容；不悦的神色",
+    "pos": "v./n.",
+    "edef": "To frown in an angry way; an angry frown.",
+    "fam": 0
+  },
+  {
+    "en": "gape",
+    "cn": "张口结舌地看；目瞪口呆地凝视；张开；裂开",
+    "pos": "v.",
+    "edef": "To stare with the mouth open in surprise; to be wide open.",
+    "fam": 0
+  },
+  {
+    "en": "audit",
+    "cn": "审计；稽核；（质量或标准的）审查，检查",
+    "pos": "n./v.",
+    "edef": "An official examination of accounts or quality; to examine officially.",
+    "fam": 0
+  },
+  {
+    "en": "contemptuous",
+    "cn": "蔑视的；鄙视的；表示轻蔑的",
+    "pos": "adj.",
+    "edef": "Showing a strong feeling that someone or something is worthless.",
+    "fam": 0
+  },
+  {
+    "en": "congenital",
+    "cn": "先天的；天生的；生性的；生就的",
+    "pos": "adj.",
+    "edef": "Present from birth; existing as a natural part of something.",
+    "fam": 0
+  },
+  {
+    "en": "caricature",
+    "cn": "人物漫画；夸张的描述",
+    "pos": "n.",
+    "edef": "A picture or description that exaggerates features for comic effect.",
+    "fam": 0
+  },
+  {
+    "en": "whopping",
+    "cn": "巨大的；很大的",
+    "pos": "adj.",
+    "edef": "Extremely large.",
+    "fam": 0
+  },
+  {
+    "en": "assertive",
+    "cn": "坚定自信的；坚决主张的",
+    "pos": "adj.",
+    "edef": "Confident and direct in stating opinions and needs.",
+    "fam": 0
+  },
+  {
+    "en": "heckle",
+    "cn": "（对演说者）责问，诘问，起哄",
+    "pos": "v.",
+    "edef": "To interrupt a speaker with mocking comments or questions.",
+    "fam": 0
+  },
+  {
+    "en": "quicksand",
+    "cn": "流沙；难以摆脱的困境；危险局面",
+    "pos": "n.",
+    "edef": "Loose wet sand that swallows objects; a dangerous situation.",
+    "fam": 0
+  },
+  {
+    "en": "spike",
+    "cn": "迅速升值；急剧增值",
+    "pos": "v.",
+    "edef": "To increase suddenly and sharply.",
+    "fam": 0
+  },
+  {
+    "en": "impostor",
+    "cn": "冒名顶替者；冒名行骗者",
+    "pos": "n.",
+    "edef": "A person who pretends to be someone else to deceive others.",
+    "fam": 0
+  },
+  {
+    "en": "rehab",
+    "cn": "（吸毒或酗酒者的）康复",
+    "pos": "n.",
+    "edef": "Treatment for addiction to drugs or alcohol; rehabilitation.",
+    "fam": 0
+  },
+  {
+    "en": "deviation",
+    "cn": "背离；偏离；违背",
+    "pos": "n.",
+    "edef": "A departure from an accepted course, standard or rule.",
+    "fam": 0
+  },
+  {
+    "en": "runaway",
+    "cn": "逃跑的；出走的；失控的；逃跑者",
+    "pos": "adj./n.",
+    "edef": "Out of control or having escaped; a person who has run away.",
+    "fam": 0
+  },
+  {
+    "en": "beacon",
+    "cn": "（指引车船等的）灯标，灯塔；立标",
+    "pos": "n.",
+    "edef": "A light or signal that guides ships or aircraft.",
+    "fam": 0
+  },
+  {
+    "en": "dazzle",
+    "cn": "（强光等）使目眩，使眼花；使倾倒，使赞叹不已",
+    "pos": "v.",
+    "edef": "To blind someone briefly with bright light; to amaze.",
+    "fam": 0
+  },
+  {
+    "en": "spectacle",
+    "cn": "精彩的表演；壮观的场面；壮观的景象",
+    "pos": "n.",
+    "edef": "An impressive or dramatic public display or scene.",
+    "fam": 0
+  },
+  {
+    "en": "searing",
+    "cn": "灼人的；火辣辣的；猛烈批评的",
+    "pos": "adj.",
+    "edef": "Extremely hot or intense; severely critical.",
+    "fam": 0
+  },
+  {
+    "en": "flurry",
+    "cn": "一阵忙乱（或激动、兴奋等）；小阵雪（或雨等）",
+    "pos": "n.",
+    "edef": "A sudden short burst of activity or excitement; a light snowfall.",
+    "fam": 0
+  },
+  {
+    "en": "full-fledged",
+    "cn": "成熟的；完全合格的；充分发展的",
+    "pos": "adj.",
+    "edef": "Fully developed, established or qualified.",
+    "fam": 0
+  },
+  {
+    "en": "catastrophic",
+    "cn": "极差的，糟透的，灾难性的",
+    "pos": "adj.",
+    "edef": "Causing sudden and very great damage or suffering.",
+    "fam": 0
+  },
+  {
+    "en": "portent",
+    "cn": "预兆；征兆；先兆；（尤指）恶兆，凶兆",
+    "pos": "n.",
+    "edef": "A sign or warning that something, especially something bad, will happen.",
+    "fam": 0
+  },
+  {
+    "en": "bespoke",
+    "cn": "订做的",
+    "pos": "adj.",
+    "edef": "Made specially to the order of a particular customer.",
+    "fam": 0
+  },
+  {
+    "en": "tropic",
+    "cn": "回归线；热带；热带地区",
+    "pos": "n.",
+    "edef": "Either of the two lines of latitude near the equator; the hot region between them.",
+    "fam": 0
+  },
+  {
+    "en": "acoustic",
+    "cn": "声音的；音响的；听觉的",
+    "pos": "adj.",
+    "edef": "Relating to sound or the sense of hearing.",
+    "fam": 0
+  },
+  {
+    "en": "clump",
+    "cn": "丛，簇，束，串；（人的）群，组",
+    "pos": "n.",
+    "edef": "A small group of trees or plants growing close together; a cluster.",
+    "fam": 0
+  },
+  {
+    "en": "tensile",
+    "cn": "张力的；拉力的；抗张的",
+    "pos": "adj.",
+    "edef": "Relating to tension or the ability to be stretched.",
+    "fam": 0
+  },
+  {
+    "en": "aspire",
+    "cn": "渴望（成就）；有志（成为）",
+    "pos": "v.",
+    "edef": "To desire and work toward a great achievement.",
+    "fam": 0
+  },
+  {
+    "en": "viable",
+    "cn": "可实施的；切实可行的",
+    "pos": "adj.",
+    "edef": "Able to work successfully; feasible.",
+    "fam": 0
+  },
+  {
+    "en": "outlier",
+    "cn": "极端值；局外人",
+    "pos": "n.",
+    "edef": "A person or thing different from the rest of a group; an extreme value.",
+    "fam": 0
+  },
+  {
+    "en": "taper",
+    "cn": "（使）逐渐变窄；细长蜡烛",
+    "pos": "v./n.",
+    "edef": "To become gradually narrower toward one end; a thin candle.",
+    "fam": 0
+  },
+  {
+    "en": "hinge",
+    "cn": "铰链；合叶；给…装铰链",
+    "pos": "n./v.",
+    "edef": "A joint on which a door turns; to depend on.",
+    "fam": 0
+  },
+  {
+    "en": "pivot",
+    "cn": "支点；枢轴；中心点；核心",
+    "pos": "n./v.",
+    "edef": "A central point on which something turns; to turn around a point.",
+    "fam": 0
+  },
+  {
+    "en": "constraint",
+    "cn": "限制；限定；约束；严管",
+    "pos": "n.",
+    "edef": "A limitation or restriction on what can be done.",
+    "fam": 0
+  },
+  {
+    "en": "plywood",
+    "cn": "胶合板；压合板；夹心板",
+    "pos": "n.",
+    "edef": "A board made of thin layers of wood glued together.",
+    "fam": 0
+  },
+  {
+    "en": "boulder",
+    "cn": "巨石；漂砾",
+    "pos": "n.",
+    "edef": "A very large rock.",
+    "fam": 0
+  },
+  {
+    "en": "whittle",
+    "cn": "把（木头等）削成…；削减，减少",
+    "pos": "v.",
+    "edef": "To shape wood by cutting small pieces; to reduce gradually.",
+    "fam": 0
+  },
+  {
+    "en": "glossy",
+    "cn": "光滑的；光彩夺目的；有光泽的；浮华的",
+    "pos": "adj.",
+    "edef": "Smooth and shiny; superficially attractive.",
+    "fam": 0
+  },
+  {
+    "en": "consulate",
+    "cn": "领事馆",
+    "pos": "n.",
+    "edef": "The office of a consul; a diplomatic office abroad.",
+    "fam": 0
+  },
+  {
+    "en": "unveil",
+    "cn": "为…揭幕；（首次）展示，介绍，推出",
+    "pos": "v.",
+    "edef": "To remove a covering; to show or launch something publicly for the first time.",
+    "fam": 0
+  },
+  {
+    "en": "connotation",
+    "cn": "含义；隐含意义",
+    "pos": "n.",
+    "edef": "An idea or feeling that a word suggests beyond its literal meaning.",
+    "fam": 0
+  },
+  {
+    "en": "plague",
+    "cn": "死亡率高的传染病；困扰；折磨；纠缠",
+    "pos": "n./v.",
+    "edef": "A deadly infectious disease; to trouble someone persistently.",
+    "fam": 0
+  },
+  {
+    "en": "calamity",
+    "cn": "灾难；灾祸",
+    "pos": "n.",
+    "edef": "A great disaster.",
+    "fam": 0
+  },
+  {
+    "en": "superfluous",
+    "cn": "过剩的；过多的；多余的",
+    "pos": "adj.",
+    "edef": "More than is needed or wanted; unnecessary.",
+    "fam": 0
+  },
+  {
+    "en": "dysfunctional",
+    "cn": "机能失调的；功能障碍的",
+    "pos": "adj.",
+    "edef": "Not working normally; showing abnormal patterns of behavior.",
+    "fam": 0
+  },
+  {
+    "en": "proverbial",
+    "cn": "谚语的；如谚语所说的；众所周知的",
+    "pos": "adj.",
+    "edef": "Well known, as if from a proverb; relating to proverbs.",
+    "fam": 0
+  },
+  {
+    "en": "quadruple",
+    "cn": "（使）变为四倍；四倍的；由四部分构成的",
+    "pos": "v./adj.",
+    "edef": "To become four times as much; four times as large.",
+    "fam": 0
+  },
+  {
+    "en": "spell",
+    "cn": "招致，意味着（通常指坏事）；替换，顶替；一段时间；咒语",
+    "pos": "v./n.",
+    "edef": "To cause or mean, usually something bad; to take a turn; a short period; words used as a charm.",
+    "fam": 0
+  },
+  {
+    "en": "deficiency",
+    "cn": "缺乏；缺少；不足；缺点；缺陷",
+    "pos": "n.",
+    "edef": "A lack or shortage; a fault or weakness.",
+    "fam": 0
+  },
+  {
+    "en": "notorious",
+    "cn": "声名狼藉的；臭名昭著的",
+    "pos": "adj.",
+    "edef": "Well known for something bad.",
+    "fam": 0
+  },
+  {
+    "en": "intimacy",
+    "cn": "亲密；密切；关系密切",
+    "pos": "n.",
+    "edef": "Close familiarity, friendship or private connection.",
+    "fam": 0
+  },
+  {
+    "en": "rear",
+    "cn": "后部；后面的；抚养；养育",
+    "pos": "n./adj./v.",
+    "edef": "The back part; at the back; to bring up children or animals.",
+    "fam": 0
+  },
+  {
+    "en": "egalitarian",
+    "cn": "主张人人平等的；平等主义的",
+    "pos": "adj./n.",
+    "edef": "Believing that all people are equal and deserve equal rights.",
+    "fam": 0
+  },
+  {
+    "en": "apprenticeship",
+    "cn": "学徒期；学徒工作",
+    "pos": "n.",
+    "edef": "A period of training under a skilled employer.",
+    "fam": 0
+  },
+  {
+    "en": "roughhouse",
+    "cn": "打闹；玩闹",
+    "pos": "v./n.",
+    "edef": "To play in a rough, noisy way; rough noisy play.",
+    "fam": 0
+  },
+  {
+    "en": "communion",
+    "cn": "（思想感情的）交流，交融",
+    "pos": "n.",
+    "edef": "The sharing of thoughts and feelings; a close spiritual fellowship.",
+    "fam": 0
+  },
+  {
+    "en": "entail",
+    "cn": "牵涉；需要；使必要",
+    "pos": "v.",
+    "edef": "To involve something as a necessary part or result.",
+    "fam": 0
+  },
+  {
+    "en": "impair",
+    "cn": "损害；削弱",
+    "pos": "v.",
+    "edef": "To damage or weaken something.",
+    "fam": 0
+  },
+  {
+    "en": "proficient",
+    "cn": "熟练的；娴熟的；精通的",
+    "pos": "adj.",
+    "edef": "Skilled and competent at something.",
+    "fam": 0
+  },
+  {
+    "en": "outlive",
+    "cn": "比…活得长；（在…结束后）继续存在",
+    "pos": "v.",
+    "edef": "To live longer than someone or something; to continue after something has ended.",
+    "fam": 0
+  },
+  {
+    "en": "usher",
+    "cn": "引座员；把…引往，引导，引领；开创，开始，开启",
+    "pos": "n./v.",
+    "edef": "A person who shows people where to sit in a church or hall; to guide someone somewhere; to be the beginning of something new.",
+    "fam": 0
+  },
+  {
+    "en": "compel",
+    "cn": "强迫；迫使；使必须；引起（反应）",
+    "pos": "v.",
+    "edef": "To force someone to do something; to make something necessary; to cause a reaction.",
+    "fam": 0
+  },
+  {
+    "en": "plummet",
+    "cn": "暴跌；速降",
+    "pos": "v.",
+    "edef": "To fall suddenly and quickly from a high level or position.",
+    "fam": 0
+  },
+  {
+    "en": "lucrative",
+    "cn": "赚大钱的；获利多的",
+    "pos": "adj.",
+    "edef": "Producing a large amount of money; making a large profit.",
+    "fam": 0
+  },
+  {
+    "en": "flock",
+    "cn": "（尤指同类人的）一大群；群集，聚集，蜂拥",
+    "pos": "n./v.",
+    "edef": "A large group of people or animals; to gather or go somewhere in large numbers.",
+    "fam": 0
+  },
+  {
+    "en": "boot camp",
+    "cn": "新兵训练营；（青少年犯的）劳教营",
+    "pos": "n.",
+    "edef": "A training camp for new members of the armed forces; a strict prison for young criminals.",
+    "fam": 0
+  },
+  {
+    "en": "associate",
+    "cn": "联想，联系；交往，混在一起；表明支持；非正式的，准的，副的；联合的；同事，伙伴，合伙人",
+    "pos": "n./v./adj.",
+    "edef": "A colleague or partner; to connect things in your mind; to spend time with someone; having a lower rank; joined with.",
+    "fam": 0
+  },
+  {
+    "en": "namely",
+    "cn": "即；也就是",
+    "pos": "adv.",
+    "edef": "Used to introduce more exact and detailed information about something just mentioned.",
+    "fam": 0
+  },
+  {
+    "en": "concede",
+    "cn": "承认（某事属实）；让与，让步；允许；承认（比赛、选举等）失败",
+    "pos": "v.",
+    "edef": "To admit that something is true; to give something away unwillingly; to admit that you have lost.",
+    "fam": 0
+  },
+  {
+    "en": "diminish",
+    "cn": "减少；减弱，缩减，降低；贬低，贬损，轻视",
+    "pos": "v.",
+    "edef": "To become or make smaller, weaker or less; to make someone or something seem less important.",
+    "fam": 0
+  },
+  {
+    "en": "amplify",
+    "cn": "放大，增强（声音等）；阐发，充实",
+    "pos": "v.",
+    "edef": "To increase the strength of something, especially sound; to add details to a story or statement.",
+    "fam": 0
+  },
+  {
+    "en": "rigor",
+    "cn": "谨慎；缜密；严谨；严格；严厉；艰苦，严酷",
+    "pos": "n.",
+    "edef": "The fact of being careful and paying great attention to detail; strictness; the difficult and unpleasant conditions of something.",
+    "fam": 0
+  },
+  {
+    "en": "calibration",
+    "cn": "标定；校准",
+    "pos": "n.",
+    "edef": "The act of checking or adjusting an instrument so that it measures accurately.",
+    "fam": 0
+  },
+  {
+    "en": "conviction",
+    "cn": "判罪；定罪；坚定的看法（或信念）；深信，坚信",
+    "pos": "n.",
+    "edef": "A formal finding of guilt in court; a strong opinion or belief; the feeling of being sure about something.",
+    "fam": 0
+  },
+  {
+    "en": "equity",
+    "cn": "股本；资产净值；公平；公正",
+    "pos": "n.",
+    "edef": "The value of a company's shares or property after debts are paid; fairness and justice.",
+    "fam": 0
+  },
+  {
+    "en": "prominent",
+    "cn": "重要的；著名的；杰出的；显眼的，显著的；突出的",
+    "pos": "adj.",
+    "edef": "Important or well known; easily seen; sticking out.",
+    "fam": 0
+  },
+  {
+    "en": "workforce",
+    "cn": "全体员工；（国家或行业的）劳动力，劳动大军，劳动人口",
+    "pos": "n.",
+    "edef": "All the people who work for a company or organization; all the people available for work in a country or area.",
+    "fam": 0
+  }
+]
